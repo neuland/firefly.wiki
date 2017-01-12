@@ -1,4 +1,4 @@
-Configuration is done in the ```locale.properties``` file located in the hybris config folder.
+Configuration is done in the ```local.properties``` file located in the hybris config folder.
 
  ```properties
     # Start update on system start automatically.
