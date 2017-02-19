@@ -8,4 +8,7 @@ Configuration is done in the ```local.properties``` file located in the hybris c
     # has been used during an update before. Use this on your local dev enviroment to prevent updates 
     # after changing the branch.
     firefly.relaxedMode=false
+
+    # A comma separated list of context values than can be used in preconditions. 
+    firefly.context=DEV, LOCAL
  ```
