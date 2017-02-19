@@ -86,10 +86,10 @@ For every chnage a behaviour for precondition failure can be defined. These are 
 
 |Value|Descriotion|
 |---|---|
-|HALT|Halt the migration. This is the default value.|
-|CONTINUE|Contiue the migration. The change will not be executed, but the precondition will be checked during the next migration.|
-|MARK_RAN|Contiue the migration. The change will be marked as executed and the precondition will ne be checked during the next migrations.|
-|WARN|Contiue the migration, but log the precondition result. The change will not be executed, but the precondition will be checked during the next migration.|
+|`HALT`|Halt the migration. This is the default value.|
+|`CONTINUE`|Contiue the migration. The change will not be executed, but the precondition will be checked during the next migration.|
+|`MARK_RAN`|Contiue the migration. The change will be marked as executed and the precondition will ne be checked during the next migrations.|
+|`WARN`|Contiue the migration, but log the precondition result. The change will not be executed, but the precondition will be checked during the next migration.|
 
 ## Evaluating Context
 The values definined in the `firefly.context` propertiy are passed into the `fireflyContext`-Map. More than one context condition can be evaluated using groovy logic. 
