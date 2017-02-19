@@ -67,3 +67,24 @@ Example:
         <groovy author="jUnit" id="6" file="scripts/beans.groovy" /> 
     </changeDescription>
 ```
+
+# Preconditions
+If you want to execute your changes online if certain conditions are met, you can add preconditions. The precondition is a groovy script that must return a boolean value. If `null` is returned, the result is treated as `false`.
+
+Example:
+ ```xml
+    <groovy author="jUnit" id="6" description="Change with precondition" 
+            precondition="fireflyContext" onPreconditionFail="MARK_RAN">
+        println "I will be skipped"
+    </groovy>
+    <precondition id="fireflyContext">
+        fireflyContext.FIREFLY_JUNIT
+    </precondition>
+```
+
+## Evaluating Context
+The values definined in the `firefly.context` propertiy are passed into the `fireflyContext`-Map. More than one context condition can be evaluated using groovy logic. 
+Example:
+ ```groovy
+    fireflyContext.DEV || fireflyContext.LOCAL
+ ```
