@@ -1,0 +1,1 @@
+![Firefly Logo](https://raw.githubusercontent.com/neuland/firefly/master/web/webroot/img/logo-bg.png)
