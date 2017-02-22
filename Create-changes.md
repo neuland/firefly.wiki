@@ -97,3 +97,10 @@ Example:
  ```groovy
     fireflyContext.DEV || fireflyContext.LOCAL
  ```
+
+## Evaluating SQL
+Native SQL can be executed (read only) to check the current state of the database. An connected instance of [groovy.sql.Sql](http://docs.groovy-lang.org/latest/html/api/groovy/sql/Sql.html) can be accessed using `sql`.
+Example:
+ ```groovy
+    sql.rows("SELECT p_name FROM FireflyExtension WHERE p_name='firefly-junit'").isEmpty()
+ ```
