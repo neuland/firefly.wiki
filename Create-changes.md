@@ -104,3 +104,12 @@ Example:
  ```groovy
     sql.rows("SELECT p_name FROM FireflyExtension WHERE p_name='firefly-junit'").isEmpty()
  ```
+
+## Evaluating flexible search queries
+The hybris Spring context is injected into the script enviroment. This offers a wide range of possibilities. One of which is to execute and evaluate a flexible search query.  
+Example:
+ ```groovy
+    ctx.getBean('flexibleSearchService').search("""
+      SELECT {pk} FROM {FireflyExtension} WHERE {name} = 'firefly-junit'
+    """).count == 0
+ ```
