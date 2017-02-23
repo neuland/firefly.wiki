@@ -5,15 +5,15 @@ If you choose not to run Firefly automatically, you can trigger it via ant.
 
 During development you may want to apply the changes without using ant or restarting the server. To this end, you can utilize the hAC groovy console. 
 ```
-   ctx.getBean('fireflyService').migrate()
-   println 'done'
+ctx.getBean('fireflyService').migrate()
+println 'done'
 ```
 ```
-   println ctx.getBean('fireflyService').simulate()
+println ctx.getBean('fireflyService').simulate()
 ```
 ```
-   ctx.getBean('fireflyService').baseline()
-   println 'done'
+ctx.getBean('fireflyService').baseline()
+println 'done'
 ```
 
 ## Running Groovy-Changes
