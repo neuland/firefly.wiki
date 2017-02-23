@@ -8,9 +8,9 @@ There are two ways to organise your changes. You can either use change list file
 
 Example:
 ```
-    changes/0.1_createJob.xml
-    changes/0.2_addPaymentMethod.xml
-    changes/0.3_cleanCustomerData.xml
+changes/0.1_createJob.xml
+changes/0.2_addPaymentMethod.xml
+changes/0.3_cleanCustomerData.xml
 ```
 
 ## Direct change files
@@ -18,11 +18,11 @@ All files found in the change directory will be executed by in alphabetically or
 
 Example:
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <changeDescription xmlns="http://firefly.neuland-bfi.de/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://firefly.neuland-bfi.de/v1 https://raw.githubusercontent.com/neuland/firefly/master/resources/schema/firefly-v1.xsd">
-        … List of changes …
-    </changeDescription>
+<?xml version="1.0" encoding="UTF-8"?>
+<changeDescription xmlns="http://firefly.neuland-bfi.de/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://firefly.neuland-bfi.de/v1 https://raw.githubusercontent.com/neuland/firefly/master/resources/schema/firefly-v1.xsd">
+    … List of changes …
+</changeDescription>
 ```
 
 ## Change list files
@@ -31,12 +31,12 @@ This can be very helpful if you want to define the order of execution during a m
 
 Example:
  ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <changeList xmlns="http://firefly.neuland-bfi.de/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://firefly.neuland-bfi.de/v1 https://raw.githubusercontent.com/neuland/firefly/master/resources/schema/firefly-v1.xsd">
-        <change file="unitTest/noOp.xml"/>
-        <change file="unitTest/anotherNoOp.xml"/>
-   </changeList>
+<?xml version="1.0" encoding="UTF-8"?>
+<changeList xmlns="http://firefly.neuland-bfi.de/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://firefly.neuland-bfi.de/v1 https://raw.githubusercontent.com/neuland/firefly/master/resources/schema/firefly-v1.xsd">
+    <change file="unitTest/noOp.xml"/>
+    <change file="unitTest/anotherNoOp.xml"/>
+</changeList>
 ```
 
 # Meta information for your changes
@@ -45,27 +45,27 @@ Every script can be added to the change as content of the XML or can be linked a
 
 Example:
  ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <changeDescription xmlns="http://firefly.neuland-bfi.de/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://firefly.neuland-bfi.de/v1 https://raw.githubusercontent.com/neuland/firefly/master/resources/schema/firefly-v1.xsd">
-        <beanShell author="jUnit" id="1">
-            print(ctx.getBeanDefinitionNames().length);
-        </beanShell>
-        <groovy author="jUnit" id="2"><![CDATA[
-            println ctx.beanDefinitionNames.size()
-        ]]></groovy>
-        <sql author="jUnit" id="3">
-            SELECT COUNT(p_name) AS EXTENSION_COUNT FROM FireflyExtension;
-        </sql>
-        <sql author="jUnit" id="4">
-            UPDATE FireflyExtension SET p_name = p_name;
-        </sql>
-        <impEx author="jUnit" id="5"><![CDATA[
-            INSERT_UPDATE FireflyExtension;name[unique=true]
-            ;firefly
-        ]]></impEx> 
-        <groovy author="jUnit" id="6" file="scripts/beans.groovy" /> 
-    </changeDescription>
+<?xml version="1.0" encoding="UTF-8"?>
+<changeDescription xmlns="http://firefly.neuland-bfi.de/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://firefly.neuland-bfi.de/v1 https://raw.githubusercontent.com/neuland/firefly/master/resources/schema/firefly-v1.xsd">
+    <beanShell author="jUnit" id="1">
+        print(ctx.getBeanDefinitionNames().length);
+    </beanShell>
+    <groovy author="jUnit" id="2"><![CDATA[
+        println ctx.beanDefinitionNames.size()
+    ]]></groovy>
+    <sql author="jUnit" id="3">
+        SELECT COUNT(p_name) AS EXTENSION_COUNT FROM FireflyExtension;
+    </sql>
+    <sql author="jUnit" id="4">
+        UPDATE FireflyExtension SET p_name = p_name;
+    </sql>
+    <impEx author="jUnit" id="5"><![CDATA[
+        INSERT_UPDATE FireflyExtension;name[unique=true]
+        ;firefly
+    ]]></impEx> 
+    <groovy author="jUnit" id="6" file="scripts/beans.groovy" /> 
+</changeDescription>
 ```
 
 # Preconditions
@@ -73,13 +73,13 @@ If you want to execute your changes online if certain conditions are met, you ca
 
 Example:
  ```xml
-    <groovy author="jUnit" id="6" description="Change with precondition" 
-            precondition="fireflyContext" onPreconditionFail="MARK_RAN">
-        println "I will be skipped"
-    </groovy>
-    <precondition id="fireflyContext">
-        fireflyContext.FIREFLY_JUNIT
-    </precondition>
+<groovy author="jUnit" id="6" description="Change with precondition" 
+        precondition="fireflyContext" onPreconditionFail="MARK_RAN">
+    println "I will be skipped"
+</groovy>
+<precondition id="fireflyContext">
+    fireflyContext.FIREFLY_JUNIT
+</precondition>
 ```
 ## Precondition Failure
 For every chnage a behaviour for precondition failure can be defined. These are the possible values:
@@ -95,21 +95,21 @@ For every chnage a behaviour for precondition failure can be defined. These are 
 The values definined in the `firefly.context` propertiy are passed into the `fireflyContext`-Map. More than one context condition can be evaluated using groovy logic. 
 Example:
  ```groovy
-    fireflyContext.DEV || fireflyContext.LOCAL
+fireflyContext.DEV || fireflyContext.LOCAL
  ```
 
 ## Evaluating SQL
 Native SQL can be executed (read only) to check the current state of the database. An connected instance of [groovy.sql.Sql](http://docs.groovy-lang.org/latest/html/api/groovy/sql/Sql.html) can be accessed using `sql`.
 Example:
  ```groovy
-    sql.rows("SELECT p_name FROM FireflyExtension WHERE p_name='firefly-junit'").isEmpty()
+sql.rows("SELECT p_name FROM FireflyExtension WHERE p_name='firefly-junit'").isEmpty()
  ```
 
 ## Evaluating flexible search queries
 The hybris Spring context is injected into the script enviroment. This offers a wide range of possibilities. One of which is to execute and evaluate a flexible search query.  
 Example:
  ```groovy
-    ctx.getBean('flexibleSearchService').search("""
-      SELECT {pk} FROM {FireflyExtension} WHERE {name} = 'firefly-junit'
-    """).count == 0
+ctx.getBean('flexibleSearchService').search("""
+    SELECT {pk} FROM {FireflyExtension} WHERE {name} = 'firefly-junit'
+""").count == 0
  ```
