@@ -4,7 +4,7 @@ Follow these steps to install Firefly. No automatic changes will be done by doin
 
 2. Add the path to firefly into your `localextensions.xml` (in Hybris config folder):
  ```xml
-    <extension dir="${HYBRIS_BIN_DIR}/firefly"/>
+<extension dir="${HYBRIS_BIN_DIR}/firefly"/>
  ```
 4. Build hybris
 
